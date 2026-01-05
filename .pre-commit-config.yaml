@@ -1,0 +1,47 @@
+repos:
+  # Basic hygiene: whitespace, EOF, YAML validity, etc.
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-added-large-files
+        args: ["--maxkb=1024"]
+
+  # Bandit (Python SAST)
+  - repo: https://github.com/PyCQA/bandit
+    rev: 1.9.2
+    hooks:
+      - id: bandit
+        args: ["-q", "-r", "scripts", "-r", "tests"]
+        exclude: ^(notebooks/|docs/)
+
+  # Semgrep (multi-language SAST, great for security patterns)
+  - repo: https://github.com/returntocorp/semgrep
+    rev: v1.89.0
+    hooks:
+      - id: semgrep
+        args:
+          [
+            "--config=p/ci",
+            "--error",
+            "--metrics=off",
+          ]
+        exclude: ^(notebooks/|docs/|data/)
+
+  # Pylint (style + correctness)
+  - repo: local
+    hooks:
+      - id: pylint
+        name: pylint
+        entry: pylint
+        language: system
+        types: [python]
+        args:
+          [
+            "--rcfile=.pylintrc",
+            "--score=n",
+            "--reports=n",
+          ]
+        exclude: ^(notebooks/|docs/|data/)
