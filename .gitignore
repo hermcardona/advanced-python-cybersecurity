@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OSINT data (do NOT leak)
+data/raw/
+*.csv
+*.json
+
+# Secrets
+.env
+*.key
+*.pem
+
+# OS
+.DS_Store
