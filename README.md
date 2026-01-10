@@ -18,6 +18,15 @@ Coursera course **Advanced Python Scripting for Cybersecurity**.
 ## Disclaimer
 All scripts are for **educational and authorized security testing only**.
 
+## Setup
+
+git clone https://github.com/hermcardona/advanced-python-cybersecurity.git
+cd advanced-python-cybersecurity
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+
 ## Passive Recon
 
 python3 herm-auto-recon.py shodan \
