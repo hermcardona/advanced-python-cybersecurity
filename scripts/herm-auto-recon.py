@@ -242,25 +242,28 @@ def dns_basic(target: str) -> Dict[str, Any]:
 
 # --------------------------- Shodan ---------------------------
 
-def shodan_search(query: str, limit: int) -> List[ServiceRecord]:
-    if ShodanRecon is None:
-        raise RuntimeError("ShodanRecon not available. Ensure apcs package is installed/importable.")
+def shodan_search(query: str, limit: int = 50):
+    import os
+    import shodan
 
-    records = ShodanRecon().search(query, limit=limit)
-    out: List[ServiceRecord] = []
-    for r in records:
-        out.append(
-            ServiceRecord(
-                ip=r.ip,
-                port=int(r.port),
-                proto="tcp",
-                status="open",
-                product=getattr(r, "product", None),
-                version=getattr(r, "version", None),
-                source="shodan",
-            )
-        )
-    return out
+    api_key = os.getenv("SHODAN_API_KEY")
+    if not api_key:
+        raise RuntimeError("SHODAN_API_KEY is not set (export it before running).")
+
+    api = shodan.Shodan(api_key)
+
+    results = []
+    page = 1
+    while len(results) < limit:
+        resp = api.search(query, page=page)
+        matches = resp.get("matches", [])
+        if not matches:
+            break
+        results.extend(matches)
+        page += 1
+
+    return results[:limit]
+
 
 
 # --------------------------- Scapy SYN scan ---------------------------
