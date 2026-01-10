@@ -532,7 +532,12 @@ def cmd_shodan(args: argparse.Namespace) -> int:
     table.add_column("Version")
 
     for s in services:
-        table.add_row(s.ip, str(s.port), s.product or "-", s.version or "-")
+        ip = s.get("ip_str") or s.get("ip") or "-"
+        port = s.get("port") or "-"
+        product = s.get("product") or "-"
+        version = s.get("version") or "-"
+
+        table.add_row(str(ip), str(port), str(product), str(version))
 
     console.print(table)
 
@@ -541,7 +546,14 @@ def cmd_shodan(args: argparse.Namespace) -> int:
         slug = slugify(args.query)[:60]
         summary_path = os.path.join(outdir, f"{slug}_shodan.json")
         with open(summary_path, "w", encoding="utf-8") as f:
-            json.dump([dataclasses.asdict(s) for s in services], f, indent=2)
+            json.dump(
+                [
+                    dataclasses.asdict(s) if dataclasses.is_dataclass(s) else s
+                    for s in services
+                ],
+                f,
+                indent=2,
+            )
         console.print(Panel.fit(f"Saved: {summary_path}", title="Output"))
     return 0
 
