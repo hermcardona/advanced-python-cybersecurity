@@ -21,6 +21,7 @@ All scripts are for **educational and authorized security testing only**.
 ## Setup
 
 git clone https://github.com/hermcardona/advanced-python-cybersecurity.git
+
 cd advanced-python-cybersecurity
 python3 -m venv .venv
 source .venv/bin/activate
